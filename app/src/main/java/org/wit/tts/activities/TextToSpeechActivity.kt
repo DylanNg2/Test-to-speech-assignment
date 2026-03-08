@@ -21,6 +21,9 @@ class TextToSpeechActivity : AppCompatActivity() {
         binding = TextToSpeechBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        binding.toolbarTts.title = title
+        setSupportActionBar(binding.toolbarTts)
+
         app = application as MainApp
         i("TextToSpeech Activity started...")
 
@@ -37,7 +40,7 @@ class TextToSpeechActivity : AppCompatActivity() {
                 setResult(RESULT_OK)
                 finish()
             } else {
-                Snackbar.make(it, "Please Enter a title", Snackbar.LENGTH_LONG)
+                Snackbar.make(it, R.string.enter_title, Snackbar.LENGTH_LONG)
                     .show()
             }
         }
@@ -49,11 +52,12 @@ class TextToSpeechActivity : AppCompatActivity() {
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        when (item.itemId) {
+        return when (item.itemId) {
             R.id.item_cancel -> {
                 finish()
+                true
             }
+            else -> super.onOptionsItemSelected(item)
         }
-        return super.onOptionsItemSelected(item)
     }
 }

@@ -1,10 +1,10 @@
 <resources>
     <string name="app_name">Test-to-speech-assignment</string>
-    <string name="button_addTts">Add Text-to-speech</string>
     <string name="hint_ttsTitle">Text to speech Title</string>
     <string name="hint_Ttsdescription">Description</string>
     <string name="title_activity_Ttsdescription">Description</string>
     <string name="menu_addTts">Add</string>
     <string name="menu_cancelTts">Cancel</string>
-
+    <string name="enter_title">Please Enter a title</string>
+    <string name="button_addTts">Add TTS</string>
 </resources>
