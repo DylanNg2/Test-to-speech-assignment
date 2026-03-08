@@ -15,6 +15,7 @@ class TextToSpeechActivity : AppCompatActivity() {
     private lateinit var binding: TextToSpeechBinding
     var textToSpeech = TextToSpeechModel()
     lateinit var app: MainApp
+    var edit = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -25,23 +26,30 @@ class TextToSpeechActivity : AppCompatActivity() {
         setSupportActionBar(binding.toolbarTts)
 
         app = application as MainApp
-        i("TextToSpeech Activity started...")
+
+        if (intent.hasExtra("text_to_speech_edit")) {
+            edit = true
+            textToSpeech = intent.extras?.getParcelable("text_to_speech_edit")!!
+            binding.ttsTitle.setText(textToSpeech.title)
+            binding.ttsDescription.setText(textToSpeech.description)
+            binding.btnTts.setText(R.string.save_tts)
+        }
 
         binding.btnTts.setOnClickListener {
             textToSpeech.title = binding.ttsTitle.text.toString()
             textToSpeech.description = binding.ttsDescription.text.toString()
 
-            if (textToSpeech.title.isNotEmpty()) {
-                app.textToSpeeches.add(textToSpeech.copy())
-                i("add Button Pressed: ${textToSpeech}")
-                for (i in app.textToSpeeches.indices) {
-                    i("TextToSpeech[$i]:${this.app.textToSpeeches[i]}")
+            if (textToSpeech.title.isEmpty()) {
+                Snackbar.make(it, R.string.enter_tts_title, Snackbar.LENGTH_LONG)
+                    .show()
+            } else {
+                if (edit) {
+                    app.textToSpeeches.update(textToSpeech.copy())
+                } else {
+                    app.textToSpeeches.create(textToSpeech.copy())
                 }
                 setResult(RESULT_OK)
                 finish()
-            } else {
-                Snackbar.make(it, R.string.enter_title, Snackbar.LENGTH_LONG)
-                    .show()
             }
         }
     }

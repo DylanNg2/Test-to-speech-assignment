@@ -6,7 +6,14 @@ import androidx.recyclerview.widget.RecyclerView
 import org.wit.tts.databinding.CardTexttospeechBinding
 import org.wit.tts.model.TextToSpeechModel
 
-class TextToSpeechAdapter constructor(private var textToSpeeches: List<TextToSpeechModel>) :
+interface TextToSpeechListener {
+    fun onTextToSpeechClick(textToSpeech: TextToSpeechModel)
+}
+
+class TextToSpeechAdapter constructor(
+    private var textToSpeeches: List<TextToSpeechModel>,
+    private val listener: TextToSpeechListener
+) :
     RecyclerView.Adapter<TextToSpeechAdapter.MainHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MainHolder {
@@ -18,7 +25,7 @@ class TextToSpeechAdapter constructor(private var textToSpeeches: List<TextToSpe
 
     override fun onBindViewHolder(holder: MainHolder, position: Int) {
         val textToSpeech = textToSpeeches[holder.adapterPosition]
-        holder.bind(textToSpeech)
+        holder.bind(textToSpeech, listener)
     }
 
     override fun getItemCount(): Int = textToSpeeches.size
@@ -26,9 +33,10 @@ class TextToSpeechAdapter constructor(private var textToSpeeches: List<TextToSpe
     class MainHolder(private val binding: CardTexttospeechBinding) :
         RecyclerView.ViewHolder(binding.root) {
 
-        fun bind(textToSpeech: TextToSpeechModel) {
+        fun bind(textToSpeech: TextToSpeechModel, listener: TextToSpeechListener) {
             binding.ttsTitle.text = textToSpeech.title
             binding.ttsDescription.text = textToSpeech.description
+            binding.root.setOnClickListener { listener.onTextToSpeechClick(textToSpeech) }
         }
     }
 }

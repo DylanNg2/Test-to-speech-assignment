@@ -6,5 +6,7 @@
     <string name="menu_addTts">Add</string>
     <string name="menu_cancelTts">Cancel</string>
     <string name="enter_title">Please Enter a title</string>
-    <string name="button_addTts">Add TTS</string>
+    <string name="enter_tts_title"> Please enter a Text to Speech Title </string>
+    <string name="button_addTts">Text to speech</string>
+    <string name="save_tts">Save</string>
 </resources>

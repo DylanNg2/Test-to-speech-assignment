@@ -2,18 +2,20 @@ package org.wit.tts.activities
 
 import android.app.Activity
 import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import org.wit.tts.R
 import org.wit.tts.adapters.TextToSpeechAdapter
+import org.wit.tts.adapters.TextToSpeechListener
 import org.wit.tts.databinding.TextToSpeechListBinding
 import org.wit.tts.main.MainApp
+import org.wit.tts.model.TextToSpeechModel
 
-class TextToSpeechList : AppCompatActivity() {
+class TextToSpeechList : AppCompatActivity(), TextToSpeechListener {
 
     lateinit var app: MainApp
     private lateinit var binding: TextToSpeechListBinding
@@ -29,7 +31,12 @@ class TextToSpeechList : AppCompatActivity() {
 
         val layoutManager = LinearLayoutManager(this)
         binding.recyclerView.layoutManager = layoutManager
-        binding.recyclerView.adapter = TextToSpeechAdapter(app.textToSpeeches)
+        binding.recyclerView.adapter = TextToSpeechAdapter(app.textToSpeeches.findAll(), this)
+
+        binding.fab.setOnClickListener {
+            val launcherIntent = Intent(this, TextToSpeechActivity::class.java)
+            getResult.launch(launcherIntent)
+        }
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -38,14 +45,13 @@ class TextToSpeechList : AppCompatActivity() {
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        return when (item.itemId) {
+        when (item.itemId) {
             R.id.item_add -> {
                 val launcherIntent = Intent(this, TextToSpeechActivity::class.java)
                 getResult.launch(launcherIntent)
-                true
             }
-            else -> super.onOptionsItemSelected(item)
         }
+        return super.onOptionsItemSelected(item)
     }
 
     private val getResult =
@@ -54,7 +60,23 @@ class TextToSpeechList : AppCompatActivity() {
         ) {
             if (it.resultCode == Activity.RESULT_OK) {
                 (binding.recyclerView.adapter)?.
-                notifyItemRangeChanged(0,app.textToSpeeches.size)
+                notifyItemRangeChanged(0, app.textToSpeeches.findAll().size)
+            }
+        }
+
+    override fun onTextToSpeechClick(textToSpeech: TextToSpeechModel) {
+        val launcherIntent = Intent(this, TextToSpeechActivity::class.java)
+        launcherIntent.putExtra("text_to_speech_edit", textToSpeech)
+        getClickResult.launch(launcherIntent)
+    }
+
+    private val getClickResult =
+        registerForActivityResult(
+            ActivityResultContracts.StartActivityForResult()
+        ) {
+            if (it.resultCode == Activity.RESULT_OK) {
+                (binding.recyclerView.adapter)?.
+                notifyItemRangeChanged(0, app.textToSpeeches.findAll().size)
             }
         }
 }
